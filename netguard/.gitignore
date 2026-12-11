@@ -1,0 +1,10 @@
+# Dataset files and generated artifacts
+data/
+/models/
+*.joblib
+*.pt
+*.pth
+.env
+__pycache__/
+.pytest_cache/
+.venv/
