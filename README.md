@@ -1,26 +1,20 @@
-# NetGuard — network intrusion detection with explainable-grade evaluation discipline
+# NetGuard — Network Intrusion Detection with Explainable-Grade Evaluation Discipline
 
-NetGuard classifies network flows from the CIC-IDS2017 benchmark into five traffic classes
-(`BENIGN`, `DoS`, `BruteForce`, `PortScan`, `Other`), compares three model families on a single frozen
-holdout, serves the strongest model through a Streamlit application, and persists predictions and user
-feedback in Supabase for live analytics.
+🚀 **[Live Demo — Launch NetGuard Dashboard](https://netguard-intrusion-detection-sdl7dznjynwjzdgaxysajk.streamlit.app/)**
 
-The project's guiding rule is that **every number in the documentation is traceable to a tracked artifact
-or is explicitly labelled as a hypothesis**. Where evidence is missing, the documentation says so rather
-than filling the gap.
+NetGuard classifies network flows from the CIC-IDS2017 benchmark into five traffic classes (`BENIGN`, `DoS`, `BruteForce`, `PortScan`, `Other`), compares three model families on a single frozen holdout, serves the strongest model through a Streamlit application, and persists predictions and user feedback in Supabase for live analytics.
 
-- **Status:** Phases 1–4 complete and verified; Phase 5 (documentation, evaluation report,
-  reproducibility) delivered — see [`netguard/PROJECT_HANDOFF.md`](netguard/PROJECT_HANDOFF.md).
-- **Deployment:** the application code, schema, model-loading path and configuration are complete, and the
-  Supabase/Hugging Face integration was smoke-tested locally in Phase 4. A public Streamlit Community
-  Cloud deployment is **not** verified in this repository and is Phase 6 work.
-- **Reproducibility:** Python 3.12, pinned top-level requirements, plus a fully resolved hash-pinned
-  `requirements.lock`. See [`netguard/reports/environment.md`](netguard/reports/environment.md).
-- **Environment verification:** the lock and the 34-test suite are verified on Linux/CPython 3.12 (sandbox)
-  **and** on Windows/CPython 3.12.10 (project owner's RTX 5080 machine). CUDA was verified there by applying
-  a **separate** cu128 PyTorch override on top of the locked environment — the universal lock installs the
-  standard PyPI PyTorch build and does not by itself provide CUDA. Evidence:
-  [`netguard/reports/environment.md`](netguard/reports/environment.md) §4.5.
+The project's guiding rule is that **every number in the documentation is traceable to a tracked artifact or is explicitly labelled as a hypothesis**. Where evidence is missing, the documentation says so rather than filling the gap.
+
+- **Project status:** Phases 1–5 complete — data processing, model training and comparison, evaluation, application development, documentation and reproducibility.
+- **Deployment:** Public Streamlit Community Cloud deployment is available. The dashboard has been successfully opened. Full end-to-end verification of prediction, batch prediction, Supabase persistence, feedback and live analytics on the new deployment is still pending.
+- **Live application:** [https://netguard-intrusion-detection-sdl7dznjynwjzdgaxysajk.streamlit.app/](https://netguard-intrusion-detection-sdl7dznjynwjzdgaxysajk.streamlit.app/)
+- **Machine learning model:** XGBoost trained on the CIC-IDS2017 dataset, using 78 network-flow features to classify five traffic categories.
+- **Model hosting:** Hugging Face Hub.
+- **Application:** Streamlit dashboard with Predict, Feedback and Live Analytics pages.
+- **Database:** Supabase for prediction records, feedback and analytics.
+- **Reproducibility:** Python 3.12, pinned top-level requirements and a fully resolved hash-pinned `requirements.lock`. See [`netguard/reports/environment.md`](netguard/reports/environment.md).
+- **Environment verification:** The lock and 34-test suite are verified on Linux/CPython 3.12 and Windows/CPython 3.12.10. CUDA was separately verified on the project owner's RTX 5080 machine using a cu128 PyTorch override. The universal lock itself installs the standard PyPI PyTorch build and does not provide CUDA. Evidence: [`netguard/reports/environment.md`](netguard/reports/environment.md) §4.5.
 
 ---
 
